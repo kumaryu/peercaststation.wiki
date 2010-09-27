@@ -26,6 +26,7 @@ Welcome to the peercaststation wiki!
   * 見れる
     * PeerCastにつなげる
       * socket開いてつなげる
+      * ローカルに動画を保存する
   * リレーできる
     * 7144でlistenできる
 それから分割
