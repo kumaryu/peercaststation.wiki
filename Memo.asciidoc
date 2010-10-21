@@ -1,0 +1,395 @@
+用語
+  トラッカー: 配信者のアドレス？
+  Root: YP？
+
+common.h
+  IPアドレスクラス
+  GnutellaIDクラス
+  ログなど
+cstream.h
+  ChannelStream
+  class ChanPacket;
+  チャンネルのパケット
+  種類は
+		T_UNKNOWN	= 0,
+		T_HEAD		= 1, たぶんヘッダ
+		T_DATA		= 2, たぶん中身
+		T_META		= 4, たぶんメタデータ
+		T_PCP		= 16, ぴあきゃすストリーム？
+		T_ALL		= 0xff たぶんマスク
+  class ChanPacketv;
+  アライメントとっただけのChanPacket？
+  class ChanPacketBuffer
+  チャンネルパケットキューっぽい
+  リングバッファか
+  class ChannelStream
+  チャンネルのリレー自体を表すクラス
+channel.h
+  class TrackInfo
+    String contact,title,artist,album,genre;
+  class ChanInfo
+    チャンネル情報
+    ::String	name;
+    GnuID	id,bcID;
+    int		bitrate;
+    TYPE	contentType;
+    enum PROTOCOL {
+      SP_UNKNOWN,
+      SP_PEERCAST, ///<昔のプロトコルっぽい
+      SP_HTTP,
+      SP_FILE,
+      SP_MMS,
+      SP_PCP ///<今のプロトコルっぽい
+    } srcProtocol; ///< ソースのプロトコル
+    unsigned int lastPlayStart,lastPlayEnd;
+    unsigned int numSkips;
+    unsigned int createdTime;
+    STATUS  status;
+    TrackInfo	track;
+    ::String	desc,genre,url,comment;
+  class ChanHitList
+    リレー検索結果ツリー
+  class ChanHit
+    リレーノード情報
+  class ChanHitSearch
+    どこにぶらさがるか検索するクラス
+  class ChanMeta
+    チャンネルのメタデータ？
+  class RawStream : public ChannelStream
+    指定ストリームから生データを読み込んでチャンネルに渡す
+  class PeercastStream : public ChannelStream
+    指定ストリームからピアキャスデータを読み込んでチャンネルに渡す
+  class ChannelSource
+    virtual void stream(Channel *) = 0;
+  class PeercastSource : public ChannelSource
+    チャンネル接続管理？
+  class Channel
+    チャンネルスレッド？
+  class ChanMgr
+    チャンネル全部持ってるひと
+  class PlayList
+gnutella.h
+  Gnutella関係のなんか
+html-xml.h
+  HTML組み立て
+html.h
+  HTML組み立て
+http.h
+  HTTPサーバ
+icy.h
+  class ICYSource : public ChannelSource
+  ShoutCast/ICECastのプロトコル？
+id.h
+  チャンネルIDクラス
+identify_encoding.h
+ * 漢字コードの判別し、iconv 用の文字エンコーディング文字列を返す
+inifile.h
+  iniファイル
+jis.h
+  class JISConverter
+    static unsigned short sjisToUnicode(unsigned short);
+    static unsigned short eucToUnicode(unsigned short);
+mms.h
+  class MMSStream : public ChannelStream
+  MMSからデータを拾ってくるストリーム
+  生ストリームからASFパケットを切り出してChannelに設定する
+mp3.h
+  class MP3Stream : public ChannelStream
+  MP3からデータを拾ってくるストリーム
+nsv.h
+  class NSVStream : public ChannelStream
+  NSVからデータを拾ってくるストリーム
+ogg.h
+  class OggPacket
+  class OggSubStream
+  class OggVorbisSubStream : public OggSubStream
+  class OggTheoraSubStream : public OggSubStream
+  class OggPage
+  class OGGStream : public ChannelStream
+  OGGからデータを拾ってくるストリーム
+  VorbisとTheoraだけ取り出して何かしてる
+pcp.h
+  class PCPStream : public ChannelStream
+  ぴあきゃすネットワークからデータを拾ってくるストリーム
+  入力ストリームになぜかパケット書き込む?
+peercast.h
+  ピアキャスコア起動部分
+  class PeercastApplication
+    アプリケーションが実装すべきインターフェース
+  class PeercastInstance 
+    アプリケーションからアクセスできるピアキャス本体
+rtsp.h
+  HTTPから継承…するだけ。
+  たぶんちゃんと実装されてない。
+servant.h
+  //Servent handles the actual connection between clients
+  class Servent
+servhs.cpp
+  //		Servent handshaking, TODO: should be in its own class
+servhtml.cpp
+  //		HTML support for servents, TODO: should be in its own class
+  html作ってる
+servmgr.h
+  //		Management class for handling multiple servent connections.
+  serventの管理をするクラス
+socket.h
+  ソケットラッパ
+stats.h
+  //		Statistic logging
+  統計ログ用のクラス
+stream.h
+  生ストリームの抽象化とラッピング
+  class Stream
+  class FileStream : public Stream
+  class MemoryStream : public Stream
+  class IndirectStream : public Stream ストリームプロキシ
+  class SockBufStream : public Stream
+  class WriteBufferStream : public Stream
+sys.h
+  class String
+  class Random
+  class Sys システム抽象化インターフェース
+  class WEvent イベントオブジェクト
+  class WLock Mutexオブジェクト
+  class WLockBlock WLockのラッパ？意味なさげ
+  class ThreadInfo スレッドのラッパ？
+  class LogBuffer ログの書き出し先？
+  class LockBlock WLockのラッパ？WLockBlockとかぶってね？
+url.h
+  class URLSource : public ChannelSource
+  URLからストリームを決定して次のプレイリストにつっこむソース
+utf8.h
+  UTF-8から文字コード変換する
+  void convert_set_charset(const char *charset);
+  int utf8_encode(const char *from, char **to);
+  int utf8_decode(const char *from, char **to);
+version2.h
+  バージョン情報なんか
+xml.h
+  XML操作クラス
+  class XML
+
+
+チャンネル接続(ServMgr::procConnectArgs)
+ぴあきゃすのポート/channel/チャンネルID?コマンド=引数
+コマンド
+  引数はホストアドレス
+  sip // sip - add network connection to client with channel
+    中身からっぽ
+  pip // pip - add private network connection to client with channel
+    中身からっぽ
+  ip  // ip - add hit
+    ChanHit.tracker = falseでチャンネルヒットリストに追加
+  tip // tip - add tracker hit
+    ChanHit.tracker = trueでチャンネルヒットリストに追加
+
+ストリームを見たい
+  Servent
+  ぴあきゃすのポート/stream/チャンネルID.wmv
+  Servent::triggerChannel
+  ServMgr::getChannelでチャンネルスレッドを探す
+    ChanMgr::findAndRelay
+    なければ作る
+
+PCPコマンド
+PCP_CONNECT "pcp\n"
+  バージョン : int = 1
+PCP_OK "ok\0\0"
+  : int = 0
+PCP_HELO "helo" 子持ち(PCP_HELO_*)
+PCP_HELO_AGENT "agnt"
+  ユーザーエージェント : string
+PCP_HELO_OSTYPE	"ostp"
+  OS種別？ : int 内容不明。未使用
+PCP_HELO_SESSIONID "sid"
+  セッションID : byte[16] クライアント毎にランダムで生成
+PCP_HELO_PORT "port"
+  ポート番号 : short listenしてるポート番号
+PCP_HELO_PING	"ping"
+  指定したポートへのping要求 : short ポートが開いてるか確認する
+PCP_HELO_PONG	"pong"
+  内容不明。未使用
+PCP_HELO_REMOTEIP "rip"
+  リモートIP : int OLEHにつける。自分のグローバルIP
+PCP_HELO_VERSION "ver"
+  クライアントバージョン : int クライアントのバージョン。1218以降を使う
+PCP_HELO_BCID "bcid"
+  配信ID : byte[16] 不明
+PCP_HELO_DISABLE "dis"
+  拒否 : int = 1 OLEHにくっつく。これがあったら接続拒否された。
+
+PCP_OLEH "oleh" 子持ち(PCP_HELO_*)
+  HELOへの返事
+
+static const ID4 PCP_MODE			= "mode";
+static const ID4 PCP_MODE_GNUT06	= "gn06";
+
+static const ID4 PCP_ROOT			= "root";
+static const ID4 PCP_ROOT_UPDINT	= "uint";
+static const ID4 PCP_ROOT_CHECKVER	= "chkv";
+static const ID4 PCP_ROOT_URL		= "url";
+static const ID4 PCP_ROOT_UPDATE	= "upd";
+static const ID4 PCP_ROOT_NEXT		= "next";
+
+
+static const ID4 PCP_OS_LINUX		= "lnux";
+static const ID4 PCP_OS_WINDOWS		= "w32";
+static const ID4 PCP_OS_OSX			= "osx";
+static const ID4 PCP_OS_WINAMP		= "wamp";
+static const ID4 PCP_OS_ZAURUS		= "zaur";
+
+static const ID4 PCP_GET			= "get";
+static const ID4 PCP_GET_ID			= "id";
+static const ID4 PCP_GET_NAME		= "name";
+
+PCP_QUIT "quit"
+  終了コード : int PCP_ERROR_QUITのみで終了。エラーコードを足すとエラー終了。
+
+PCP_CHAN "chan" 子持ち(PCP_CHAN_*) チャンネルデータ
+PCP_CHAN_ID "id"
+  チャンネルIDID : byte[16]
+PCP_CHAN_BCID "bcid"
+  配信者ID : byte[16]
+PCP_CHAN_KEY "key" depriciated
+
+PCP_CHAN_PKT "pkt" 子持ち(PCP_CHAN_PKT_*) チャンネルのストリームデータ
+PCP_CHAN_PKT_TYPE	"type"
+  このパケットの種別 : char[4] PCP_CHAN_PKT_HEAD, PCP_CHAN_PKT_DATA, PCP_CHAN_PKT_META(未使用)のいずれか
+  PCP_CHAN_PKT_HEAD	= "head"
+  PCP_CHAN_PKT_DATA	= "data"
+  PCP_CHAN_PKT_META	= "meta"
+PCP_CHAN_PKT_POS "pos"
+  パケットのストリーム位置 : int 
+PCP_CHAN_PKT_DATA	"data"
+  パケットのデータ本体 : byte[len]
+
+PCP_BCST "bcst" 子持ち(PCP_BCST_*、PCP_HOST) みんなに回してねパケット
+PCP_BCST_TTL "ttl"
+  TTL(初期値11、回していくごとに-1) : byte
+PCP_BCST_HOPS "hops"
+  ホップ数(初期値0、回していくごとに+1) : byte
+PCP_BCST_FROM "from"
+  送信元のセッションID : byte[16]
+PCP_BCST_DEST "dest"
+  送信先のセッションID : byte[16] 無ければTTLが無くなるまで回す
+PCP_BCST_GROUP "grp"
+  ブロードキャスト先グループ : byte
+  以下をORで組み合わせ
+  PCP_BCST_GROUP_ALL   0xff 全部
+  PCP_BCST_GROUP_ROOT     1 未使用
+  PCP_BCST_GROUP_TRACKERS 2 CIN、COUT、上流方向のみ
+  PCP_BCST_GROUP_RELAYS   4 CIN、COUT、RELAY、上流方向(実質全部)
+PCP_BCST_CHANID "cid"
+  チャンネルID : byte[16]
+PCP_BCST_VERSION "vers"
+  クライアントバージョン : int = 1218
+PCP_BCST_VERSION_VP "vrvp"
+  クライアントバージョン(VP) : int = 27
+PCP_BCST_VERSION_EX_PREFIX "vexp"
+  拡張クライアント名 : byte[2] = "PP"
+PCP_BCST_VERSION_EX_NUMBER "vexn"
+  拡張クライアントバージョン : short = 23
+
+PCP_HOST "host" 子持ち(PCP_HOST_*) PCP_BCSTの子
+  リレー数やリレー可能情報を流す
+PCP_HOST_ID "id"
+  セッションID : byte[16]
+PCP_HOST_IP "ip"
+  IPアドレス : int WAN側IPとLAN内IPの2つをつける
+PCP_HOST_PORT "port"
+  ポート番号 : short WAN側ポートとLAN内ポートの2つをつける
+PCP_HOST_CHANID "cid"
+  チャンネルID : byte[16] 省略可能
+  省略時は親PCP_BCSTのPCP_BCST_CHANIDを使用する
+PCP_HOST_NUML "numl"
+  ローカルリスナー数 : int
+PCP_HOST_NUMR "numr"
+  ローカルリレー数 : int
+PCP_HOST_UPTIME "uptm"
+  アップタイム : int
+PCP_HOST_TRACKER "trkr"
+  未使用。内容不明。
+PCP_HOST_VERSION "ver"
+  クライアントバージョン : int = PCP_CLIENT_VERSION
+PCP_HOST_VERSION_VP "vevp"
+  クライアントバージョン(VP) : int = PCP_CLIENT_VERSION_VP
+PCP_HOST_VERSION_EX_PREFIX "vexp"
+  拡張クライアント名 : byte[2] = "PP"
+PCP_HOST_VERSION_EX_NUMBER "vexn"
+  拡張クライアントバージョン : short = 23
+PCP_HOST_CLAP_PP "clap"
+  拍手数 : int
+PCP_HOST_OLDPOS "oldp"
+  持ってるストリームの一番古い位置 : int
+PCP_HOST_NEWPOS "newp"
+  持ってるストリームの一番新しい位置 : int
+PCP_HOST_FLAGS1 "flg1"
+  ストリームの状態 : byte
+  以下の値のOR組み合わせ
+  PCP_HOST_FLAGS1_TRACKER = 0x01 自分がトラッカーである
+  PCP_HOST_FLAGS1_RELAY   = 0x02 リレー可能である(リレーが一杯でない)
+  PCP_HOST_FLAGS1_DIRECT  = 0x04 直接続可能である(直接続が一杯でない)(誰も見ない？)
+  PCP_HOST_FLAGS1_PUSH    = 0x08 ポト0である
+  PCP_HOST_FLAGS1_RECV    = 0x10 再生中である
+  PCP_HOST_FLAGS1_CIN     = 0x20 ControlIN接続が可能である(ControlIN接続が一杯でない)
+  PCP_HOST_FLAGS1_PRIVATE = 0x40 未使用(内容不明)
+PCP_HOST_UPHOST_IP "upip"
+  一個上流のIP : int
+PCP_HOST_UPHOST_PORT "uppt"
+  一個上流のポート : int
+PCP_HOST_UPHOST_HOPS "uphp"
+  一個上流のホップ数 : int
+
+static const ID4 PCP_CHAN_INFO			= "info";
+static const ID4 PCP_CHAN_INFO_TYPE		= "type";
+static const ID4 PCP_CHAN_INFO_BITRATE	= "bitr";
+static const ID4 PCP_CHAN_INFO_GENRE	= "gnre";
+static const ID4 PCP_CHAN_INFO_NAME		= "name";
+static const ID4 PCP_CHAN_INFO_URL		= "url";
+static const ID4 PCP_CHAN_INFO_DESC		= "desc";
+static const ID4 PCP_CHAN_INFO_COMMENT	= "cmnt";
+static const ID4 PCP_CHAN_INFO_PPFLAGS	= "pflg"; //JP-MOD
+
+static const ID4 PCP_CHAN_TRACK			= "trck";
+static const ID4 PCP_CHAN_TRACK_TITLE	= "titl";
+static const ID4 PCP_CHAN_TRACK_CREATOR	= "crea";
+static const ID4 PCP_CHAN_TRACK_URL		= "url";
+static const ID4 PCP_CHAN_TRACK_ALBUM	= "albm";
+
+static const ID4 PCP_MESG				= "mesg";
+static const ID4 PCP_MESG_ASCII			= "asci";		// ascii/sjis to be depreciated.. utf8/unicode is the only supported format from now.
+static const ID4 PCP_MESG_SJIS			= "sjis";
+
+PCP_PUSH "push" 子持ち(PCP_PUSH_*) PCP_BCST_*の下にくっつく
+  指定のノードにリレーしろ命令
+PCP_PUSH_IP     "ip"
+  PUSH先のIPアドレス : int
+PCP_PUSH_PORT   "port"
+  PUSH先のポート : short
+PCP_PUSH_CHANID "cid"
+  PUSHするチャンネルID : bytes[16]
+
+static const ID4 PCP_SPKT				= "spkt";
+
+static const ID4 PCP_ATOM				= "atom";	
+
+static const ID4 PCP_SESSIONID			= "sid";
+
+* リレーしたい
+  * 直接つないでストリームデータを貰ってくる
+    トラッカー(配信者)につなぐ
+    GET /channel/チャンネルID HTTP/1.0
+    x-peercast-pcp: 1
+
+    PCPパケットheloをなげる
+    PCPパケットolehをうけとる
+    PCPパケットpktをうけとる
+      pktの中にdataとしてストリームデータが入ってる
+  * 自分のノード情報を送りたい
+    oleh受け取ったあとで
+    PCPパケットbcstにPCPパケットhostをくっつけて送る
+  * ちゃんとした場所につながりたい
+    トラッカーにつないでストリームを貰おうとする
+    トラッカーが一杯だったら
+       次につなぐべきノード情報がPCPパケットhostでいくらかくる
+       PCPパケットquitで切られる
