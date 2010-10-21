@@ -19,7 +19,7 @@ Welcome to the peercaststation wiki!
 =開発環境
 * CMake
 * C++コンパイラ
-* POCO(予定)
+* POCO
 
 =ロードマップ
 * 第一目標 見れてリレーできる
@@ -30,6 +30,9 @@ Welcome to the peercaststation wiki!
   * リレーできる
     * 7144でlistenできる
 それから分割
+
+=解析メモ
+* [[Memo]]
 
 =意見
   ネットワーク切断・再接続ルールを拡張できるようにしておいてよ
