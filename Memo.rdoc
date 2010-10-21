@@ -55,7 +55,7 @@ PCP_HELO_DISABLE "dis"
 
 PCP_OLEH "oleh" 子持ち(PCP_HELO_*)
   HELOへの返事
-
+```c
 static const ID4 PCP_MODE			= "mode";
 static const ID4 PCP_MODE_GNUT06	= "gn06";
 
@@ -76,6 +76,7 @@ static const ID4 PCP_OS_ZAURUS		= "zaur";
 static const ID4 PCP_GET			= "get";
 static const ID4 PCP_GET_ID			= "id";
 static const ID4 PCP_GET_NAME		= "name";
+```
 
 PCP_QUIT "quit"
   終了コード : int PCP_ERROR_QUITのみで終了。エラーコードを足すとエラー終了。
@@ -175,6 +176,7 @@ PCP_HOST_UPHOST_PORT "uppt"
 PCP_HOST_UPHOST_HOPS "uphp"
   一個上流のホップ数 : int
 
+```c
 static const ID4 PCP_CHAN_INFO			= "info";
 static const ID4 PCP_CHAN_INFO_TYPE		= "type";
 static const ID4 PCP_CHAN_INFO_BITRATE	= "bitr";
@@ -194,6 +196,7 @@ static const ID4 PCP_CHAN_TRACK_ALBUM	= "albm";
 static const ID4 PCP_MESG				= "mesg";
 static const ID4 PCP_MESG_ASCII			= "asci";		// ascii/sjis to be depreciated.. utf8/unicode is the only supported format from now.
 static const ID4 PCP_MESG_SJIS			= "sjis";
+```
 
 PCP_PUSH "push" 子持ち(PCP_PUSH_*) PCP_BCST_*の下にくっつく
   指定のノードにリレーしろ命令
@@ -204,11 +207,13 @@ PCP_PUSH_PORT   "port"
 PCP_PUSH_CHANID "cid"
   PUSHするチャンネルID : bytes[16]
 
+```c
 static const ID4 PCP_SPKT				= "spkt";
 
 static const ID4 PCP_ATOM				= "atom";	
 
 static const ID4 PCP_SESSIONID			= "sid";
+```
 
 * リレーしたい
   * 直接つないでストリームデータを貰ってくる
