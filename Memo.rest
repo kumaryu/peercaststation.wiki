@@ -221,7 +221,7 @@ static const ID4 PCP_SESSIONID			= "sid";
 リレーのしかた
 ----------------------
 1. 指定したアドレスのぴあきゃすに接続する(127.0.0.1:7144など)
-2. "GET /channel/チャンネルID HTTP/1.0\r\nx-peercast-pcp:1\r\n\r\n"を送る。
+2. "GET /channel/チャンネルID HTTP/1.0\\r\\nx-peercast-pcp:1\\r\\n\\r\\n"を送る。
 3. HTTPのヘッダを受け取る
 4. HTTPのステータスが404の場合はチャンネル無し。接続終了。
 5. HTTPのステータスが503、200の場合はPCPのハンドシェイク接続をする
