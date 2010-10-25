@@ -165,13 +165,14 @@ PCP_HOST_NEWPOS "newp"
 PCP_HOST_FLAGS1 "flg1"
   ストリームの状態 : byte
   以下の値のOR組み合わせ
-  PCP_HOST_FLAGS1_TRACKER = 0x01 自分がトラッカーである
-  PCP_HOST_FLAGS1_RELAY   = 0x02 リレー可能である(リレーが一杯でない)
-  PCP_HOST_FLAGS1_DIRECT  = 0x04 直接続可能である(直接続が一杯でない)(誰も見ない？)
-  PCP_HOST_FLAGS1_PUSH    = 0x08 ポト0である
-  PCP_HOST_FLAGS1_RECV    = 0x10 再生中である
-  PCP_HOST_FLAGS1_CIN     = 0x20 ControlIN接続が可能である(ControlIN接続が一杯でない)
-  PCP_HOST_FLAGS1_PRIVATE = 0x40 未使用(内容不明)
+*  PCP_HOST_FLAGS1_TRACKER = 0x01 自分がトラッカーである
+*  PCP_HOST_FLAGS1_RELAY   = 0x02 リレー可能である(リレーが一杯でない)
+*  PCP_HOST_FLAGS1_DIRECT  = 0x04 直接続可能である(直接続が一杯でない)(誰も見ない？)
+*  PCP_HOST_FLAGS1_PUSH    = 0x08 ポト0である
+*  PCP_HOST_FLAGS1_RECV    = 0x10 再生中である
+*  PCP_HOST_FLAGS1_CIN     = 0x20 ControlIN接続が可能である(ControlIN接続が一杯でない)
+*  PCP_HOST_FLAGS1_PRIVATE = 0x40 未使用(内容不明)
+
 PCP_HOST_UPHOST_IP "upip"
   一個上流のIP : int
 PCP_HOST_UPHOST_PORT "uppt"
