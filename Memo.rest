@@ -34,7 +34,8 @@ PCP_CONNECT "pcp\n"
   バージョン : int = 1
 PCP_OK "ok\0\0"
   : int = 0
-PCP_HELO "helo" 子持ち(PCP_HELO_*)
+PCP_HELO "helo" 子持ち(PCP_HELO_*) 
+
 PCP_HELO_AGENT "agnt"
   ユーザーエージェント : string
 PCP_HELO_OSTYPE	"ostp"
@@ -91,16 +92,48 @@ PCP_CHAN_BCID "bcid"
   配信者ID : byte[16]
 PCP_CHAN_KEY "key" depriciated
 
-PCP_CHAN_PKT "pkt" 子持ち(PCP_CHAN_PKT_*) チャンネルのストリームデータ
+PCP_CHAN_PKT "pkt"
+   チャンネルのストリームデータ: 子持ち(PCP_CHAN_PKT_*)
 PCP_CHAN_PKT_TYPE	"type"
-  このパケットの種別 : char[4] PCP_CHAN_PKT_HEAD, PCP_CHAN_PKT_DATA, PCP_CHAN_PKT_META(未使用)のいずれか
-  PCP_CHAN_PKT_HEAD	= "head"
-  PCP_CHAN_PKT_DATA	= "data"
-  PCP_CHAN_PKT_META	= "meta"
+  このパケットの種別 : char[4] 以下のいずれか
+* PCP_CHAN_PKT_HEAD  = "head"
+* PCP_CHAN_PKT_DATA =  "data"
+* PCP_CHAN_PKT_META = "meta" (未使用)
 PCP_CHAN_PKT_POS "pos"
   パケットのストリーム位置 : int 
 PCP_CHAN_PKT_DATA	"data"
   パケットのデータ本体 : byte[len]
+PCP_CHAN_INFO "info"
+  チャンネル情報 : 子持ち(PCP_CHAN_INFO_*)
+PCP_CHAN_INFO_TYPE "type"
+  フォーマット : string
+  オリジナルで対応してるのは以下のどれか
+  "MP3", "OGG", "OGM", "RAW", "NSV", "WMA", "WMV", "PLS", "M3U", "ASX"
+PCP_CHAN_INFO_BITRATE "bitr"
+  ビットレート : int
+PCP_CHAN_INFO_GENRE "gnre"
+  ジャンル : string
+PCP_CHAN_INFO_NAME  "name"
+  チャンネル名 : string
+PCP_CHAN_INFO_URL "url"
+  URL : string
+PCP_CHAN_INFO_DESC "desc"
+  詳細 : string
+PCP_CHAN_INFO_COMMENT "cmnt"
+  配信者から : string
+PCP_CHAN_INFO_PPFLAGS "pflg"
+  PPフラグ？ : int
+
+PCP_CHAN_TRACK "trck"
+  トラック情報 : 子持ち(PCP_CHAN_TRACK_*)
+PCP_CHAN_TRACK_TITLE "titl"
+  タイトル : string
+PCP_CHAN_TRACK_CREATOR "crea"
+  アーティスト : string
+PCP_CHAN_TRACK_URL "url"
+  連絡先 : string
+PCP_CHAN_TRACK_ALBUM "albm"
+  アルバム : string
 
 PCP_BCST "bcst" 子持ち(PCP_BCST_*、PCP_HOST) みんなに回してねパケット
 PCP_BCST_TTL "ttl"
@@ -181,21 +214,7 @@ PCP_HOST_UPHOST_HOPS "uphp"
   一個上流のホップ数 : int
 
 ```c
-static const ID4 PCP_CHAN_INFO			= "info";
-static const ID4 PCP_CHAN_INFO_TYPE		= "type";
-static const ID4 PCP_CHAN_INFO_BITRATE	= "bitr";
-static const ID4 PCP_CHAN_INFO_GENRE	= "gnre";
-static const ID4 PCP_CHAN_INFO_NAME		= "name";
-static const ID4 PCP_CHAN_INFO_URL		= "url";
-static const ID4 PCP_CHAN_INFO_DESC		= "desc";
-static const ID4 PCP_CHAN_INFO_COMMENT	= "cmnt";
-static const ID4 PCP_CHAN_INFO_PPFLAGS	= "pflg"; //JP-MOD
 
-static const ID4 PCP_CHAN_TRACK			= "trck";
-static const ID4 PCP_CHAN_TRACK_TITLE	= "titl";
-static const ID4 PCP_CHAN_TRACK_CREATOR	= "crea";
-static const ID4 PCP_CHAN_TRACK_URL		= "url";
-static const ID4 PCP_CHAN_TRACK_ALBUM	= "albm";
 
 static const ID4 PCP_MESG				= "mesg";
 static const ID4 PCP_MESG_ASCII			= "asci";		// ascii/sjis to be depreciated.. utf8/unicode is the only supported format from now.
