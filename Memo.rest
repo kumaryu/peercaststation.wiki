@@ -135,7 +135,8 @@ PCP_CHAN_TRACK_URL "url"
 PCP_CHAN_TRACK_ALBUM "albm"
   アルバム : string
 
-PCP_BCST "bcst" 子持ち(PCP_BCST_*、PCP_HOST) みんなに回してねパケット
+PCP_BCST "bcst"
+  みんなに回してねパケット :  子持ち(PCP_BCST_*、PCP_HOST)
 PCP_BCST_TTL "ttl"
   TTL(初期値11、回していくごとに-1) : byte
 PCP_BCST_HOPS "hops"
@@ -147,10 +148,11 @@ PCP_BCST_DEST "dest"
 PCP_BCST_GROUP "grp"
   ブロードキャスト先グループ : byte
   以下をORで組み合わせ
-  PCP_BCST_GROUP_ALL   0xff 全部
-  PCP_BCST_GROUP_ROOT     1 未使用
-  PCP_BCST_GROUP_TRACKERS 2 CIN、COUT、上流方向のみ
-  PCP_BCST_GROUP_RELAYS   4 CIN、COUT、RELAY、上流方向(実質全部)
+* PCP_BCST_GROUP_ALL   0xff 全部
+* PCP_BCST_GROUP_ROOT     1 未使用
+* PCP_BCST_GROUP_TRACKERS 2 CIN、COUT、上流方向のみ
+* PCP_BCST_GROUP_RELAYS   4 CIN、COUT、RELAY、上流方向(実質全部)
+
 PCP_BCST_CHANID "cid"
   チャンネルID : byte[16]
 PCP_BCST_VERSION "vers"
@@ -162,8 +164,8 @@ PCP_BCST_VERSION_EX_PREFIX "vexp"
 PCP_BCST_VERSION_EX_NUMBER "vexn"
   拡張クライアントバージョン : short = 23
 
-PCP_HOST "host" 子持ち(PCP_HOST_*) PCP_BCSTの子
-  リレー数やリレー可能情報を流す
+PCP_HOST "host" 
+  リレー数やリレー可能情報を流す。通常PCP_BCSTで流れてくる : 子持ち(PCP_HOST_*) 
 PCP_HOST_ID "id"
   セッションID : byte[16]
 PCP_HOST_IP "ip"
@@ -171,8 +173,7 @@ PCP_HOST_IP "ip"
 PCP_HOST_PORT "port"
   ポート番号 : short WAN側ポートとLAN内ポートの2つをつける
 PCP_HOST_CHANID "cid"
-  チャンネルID : byte[16] 省略可能
-  省略時は親PCP_BCSTのPCP_BCST_CHANIDを使用する
+  チャンネルID : byte[16] 省略可能、省略時は親PCP_BCSTのPCP_BCST_CHANIDを使用する
 PCP_HOST_NUML "numl"
   ローカルリスナー数 : int
 PCP_HOST_NUMR "numr"
