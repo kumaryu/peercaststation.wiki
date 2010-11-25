@@ -21,6 +21,8 @@ Welcome to the peercaststation wiki!
 * C++コンパイラ
 * POCO
 
+ではなくて、大人の都合でC#になりました。
+
 =ロードマップ
 * 第一目標 見れてリレーできる
   * 見れる
