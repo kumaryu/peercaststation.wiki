@@ -83,7 +83,30 @@ static const ID4 PCP_GET_NAME		= "name";
 ```
 
 PCP_QUIT "quit"
-  終了コード : int PCP_ERROR_QUITのみで終了。エラーコードを足すとエラー終了。
+  終了コード : int
+
+* PCP_ERROR_QUIT + 0 通常終了。エラーコード無しまたは不明
+* PCP_ERROR_QUIT + PCP_ERROR_OFFAIR 上流切断、みつからない
+* PCP_ERROR_QUIT + PCP_ERROR_SHUTDOWN PeerCast終了
+
+```c
+PCP_ERROR_QUIT    = 1000
+PCP_ERROR_BCST    = 2000
+PCP_ERROR_READ    = 3000
+PCP_ERROR_WRITE   = 4000
+PCP_ERROR_GENERAL = 5000
+PCP_ERROR_SKIP             = 1
+PCP_ERROR_ALREADYCONNECTED = 2
+PCP_ERROR_UNAVAILABLE      = 3
+PCP_ERROR_LOOPBACK         = 4
+PCP_ERROR_NOTIDENTIFIED    = 5
+PCP_ERROR_BADRESPONSE      = 6
+PCP_ERROR_BADAGENT         = 7
+PCP_ERROR_OFFAIR           = 8
+PCP_ERROR_SHUTDOWN         = 9
+PCP_ERROR_NOROOT           = 10
+PCP_ERROR_BANNED           = 11
+```
 
 PCP_CHAN "chan" 子持ち(PCP_CHAN_*) チャンネルデータ
 PCP_CHAN_ID "id"
