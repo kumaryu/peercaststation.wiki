@@ -2,34 +2,87 @@ Memo
 =======
 
 用語
-  トラッカー: 配信者のアドレス？
-  Root: YP？
+-------
+トラッカー
+  配信元
+Root
+  YP
 
 [[オリジナルソースファイル概要|Memo/OriginalSource]]
 
+リクエスト・レスポンス用のHTTPヘッダ(もどき)
+--------------------------------------------------------------------
 
-チャンネル接続(ServMgr::procConnectArgs)
-ぴあきゃすのポート/channel/チャンネルID?コマンド=引数
-コマンド
-  引数はホストアドレス
-  sip // sip - add network connection to client with channel
-    中身からっぽ
-  pip // pip - add private network connection to client with channel
-    中身からっぽ
-  ip  // ip - add hit
-    ChanHit.tracker = falseでチャンネルヒットリストに追加
-  tip // tip - add tracker hit
-    ChanHit.tracker = trueでチャンネルヒットリストに追加
+HTTP_HS_SERVER     "Server:"
+  レスポンスのみ。サーバー名。User-Agentと同じ
 
-ストリームを見たい
-  Servent
-  ぴあきゃすのポート/stream/チャンネルID.wmv
-  Servent::triggerChannel
-  ServMgr::getChannelでチャンネルスレッドを探す
-    ChanMgr::findAndRelay
-    なければ作る
+HTTP_HS_AGENT      "User-Agent:"
+  リクエストのみ(?)。ユーザーエージェント名。PeerCast/0.1218(VP0027-1)とか。
+
+HTTP_HS_CONTENT    "Content-Type:"
+  レスポンスのみ。コンテントタイプ。PCPの場合"application/x-peercast-pcp"
+
+HTTP_HS_CONNECTION "Connection:"
+  いずれも。"close"を指定。HTTP 1.1で持続的接続をサポートしないことを示す。
+
+PCX_HS_OS        "x-peercast-os:
+  TBD
+PCX_HS_DL        "x-peercast-download:"
+  TBD
+
+PCX_HS_ID        "x-peercast-id:"
+  TBD
+
+PCX_HS_CHANNELID "x-peercast-channelid:"
+  TBD
+
+PCX_HS_NETWORKID "x-peercast-networkid:"
+  TBD
+
+PCX_HS_MSG       "x-peercast-msg:"
+  TBD
+
+PCX_HS_SUBNET    "x-peercast-subnet:"
+  TBD
+
+PCX_HS_FULLHIT   "x-peercast-fullhit:"
+  TBD
+
+PCX_HS_MINBCTTL  "x-peercast-minbcttl:"
+  TBD
+
+PCX_HS_MAXBCTTL  "x-peercast-maxbcttl:"
+  TBD
+
+PCX_HS_RELAYBC   "x-peercast-relaybc:"
+  TBD
+
+PCX_HS_PRIORITY  "x-peercast-priority:"
+  TBD
+
+PCX_HS_FLOWCTL   "x-peercast-flowctl:"
+  TBD
+
+PCX_HS_PCP       "x-peercast-pcp:"
+  TBD
+
+PCX_HS_PINGME    "x-peercast-pingme:"
+  TBD
+
+PCX_HS_PORT      "x-peercast-port:"
+  TBD
+
+PCX_HS_REMOTEIP  "x-peercast-remoteip:"
+  TBD
+
+PCX_HS_POS       "x-peercast-pos:"
+  TBD
+
+PCX_HS_SESSIONID "x-peercast-sessionid:"
+  TBD
 
 PCPコマンド
+-------------------
 PCP_CONNECT "pcp\n"
   バージョン : int = 1
 PCP_OK "ok\0\0"
