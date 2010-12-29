@@ -20,10 +20,9 @@ HTTP_HS_AGENT      "User-Agent:"
   リクエストのみ(?)。ユーザーエージェント名。PeerCast/0.1218(VP0027-1)とか。
 
 HTTP_HS_CONTENT    "Content-Type:"
-
   レスポンスのみ。コンテントタイプ。PCPの場合"application/x-peercast-pcp"
-HTTP_HS_CONNECTION "Connection:"
 
+HTTP_HS_CONNECTION "Connection:"
   いずれも。"close"を指定。HTTP 1.1で持続的接続をサポートしないことを示す。
 
 PCX_HS_PCP       "x-peercast-pcp:"
@@ -89,28 +88,39 @@ PCPコマンド
 -------------------
 PCP_CONNECT "pcp\n"
   バージョン : int = 1
+
 PCP_OK "ok\0\0"
   : int = 0
+
 PCP_HELO "helo" 子持ち(PCP_HELO_*) 
 
 PCP_HELO_AGENT "agnt"
   ユーザーエージェント : string
+
 PCP_HELO_OSTYPE	"ostp"
   OS種別？ : int 内容不明。未使用
+
 PCP_HELO_SESSIONID "sid"
   セッションID : byte[16] クライアント毎にランダムで生成
+
 PCP_HELO_PORT "port"
   ポート番号 : short listenしてるポート番号
+
 PCP_HELO_PING	"ping"
   指定したポートへのping要求 : short ポートが開いてるか確認する
+
 PCP_HELO_PONG	"pong"
   内容不明。未使用
+
 PCP_HELO_REMOTEIP "rip"
   リモートIP : int OLEHにつける。自分のグローバルIP
+
 PCP_HELO_VERSION "ver"
   クライアントバージョン : int クライアントのバージョン。1218以降を使う
+
 PCP_HELO_BCID "bcid"
   配信ID : byte[16] 不明
+
 PCP_HELO_DISABLE "dis"
   拒否 : int = 1 OLEHにくっつく。これがあったら接続拒否された。
 
