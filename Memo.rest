@@ -20,66 +20,70 @@ HTTP_HS_AGENT      "User-Agent:"
   リクエストのみ(?)。ユーザーエージェント名。PeerCast/0.1218(VP0027-1)とか。
 
 HTTP_HS_CONTENT    "Content-Type:"
-  レスポンスのみ。コンテントタイプ。PCPの場合"application/x-peercast-pcp"
 
+  レスポンスのみ。コンテントタイプ。PCPの場合"application/x-peercast-pcp"
 HTTP_HS_CONNECTION "Connection:"
+
   いずれも。"close"を指定。HTTP 1.1で持続的接続をサポートしないことを示す。
 
-PCX_HS_OS        "x-peercast-os:
-  TBD
-PCX_HS_DL        "x-peercast-download:"
-  TBD
-
-PCX_HS_ID        "x-peercast-id:"
-  TBD
-
-PCX_HS_CHANNELID "x-peercast-channelid:"
-  TBD
-
-PCX_HS_NETWORKID "x-peercast-networkid:"
-  TBD
-
-PCX_HS_MSG       "x-peercast-msg:"
-  TBD
-
-PCX_HS_SUBNET    "x-peercast-subnet:"
-  TBD
-
-PCX_HS_FULLHIT   "x-peercast-fullhit:"
-  TBD
-
-PCX_HS_MINBCTTL  "x-peercast-minbcttl:"
-  TBD
-
-PCX_HS_MAXBCTTL  "x-peercast-maxbcttl:"
-  TBD
-
-PCX_HS_RELAYBC   "x-peercast-relaybc:"
-  TBD
-
-PCX_HS_PRIORITY  "x-peercast-priority:"
-  TBD
-
-PCX_HS_FLOWCTL   "x-peercast-flowctl:"
-  TBD
-
 PCX_HS_PCP       "x-peercast-pcp:"
-  TBD
-
-PCX_HS_PINGME    "x-peercast-pingme:"
-  TBD
-
-PCX_HS_PORT      "x-peercast-port:"
-  TBD
-
-PCX_HS_REMOTEIP  "x-peercast-remoteip:"
-  TBD
+  いずれも。値に"1"を指定。PCPプロトコルでの通信をすることを示す
 
 PCX_HS_POS       "x-peercast-pos:"
-  TBD
+  いずれも。リクエスト時は値に要求を始めるストリーム位置を指定。
+  レスポンス時はリクエストにストリーム位置指定があればそれに一番近い保持しているコンテンツ位置
+  ストリーム位置指定がなければ保持している最後のコンテンツ位置
+
+PCX_HS_CHANNELID "x-peercast-channelid:"
+  プログレッシブダウンロードのレスポンス時のみ。再生チャンネルID
+
+PCX_HS_OS        "x-peercast-os:
+  旧PeerCastプロトコル用
+
+PCX_HS_DL        "x-peercast-download:"
+  旧PeerCastプロトコル用
+
+PCX_HS_ID        "x-peercast-id:"
+  旧PeerCastプロトコル用
+
+PCX_HS_NETWORKID "x-peercast-networkid:"
+  旧PeerCastプロトコル用
+
+PCX_HS_MSG       "x-peercast-msg:"
+  旧PeerCastプロトコル用
+
+tCX_HS_SUBNET    "x-peercast-subnet:"
+  未使用
+
+PCX_HS_FULLHIT   "x-peercast-fullhit:"
+  未使用
+
+PCX_HS_MINBCTTL  "x-peercast-minbcttl:"
+  旧PeerCastプロトコル用
+
+PCX_HS_MAXBCTTL  "x-peercast-maxbcttl:"
+  旧PeerCastプロトコル用
+
+PCX_HS_RELAYBC   "x-peercast-relaybc:"
+  旧PeerCastプロトコル用
+
+PCX_HS_PRIORITY  "x-peercast-priority:"
+  旧PeerCastプロトコル用
+
+PCX_HS_FLOWCTL   "x-peercast-flowctl:"
+  旧PeerCastプロトコル用
+
+PCX_HS_PINGME    "x-peercast-pingme:"
+  未使用
+
+tCX_HS_PORT      "x-peercast-port:"
+  未使用
+
+PCX_HS_REMOTEIP  "x-peercast-remoteip:"
+  旧PeerCastプロトコル用
 
 PCX_HS_SESSIONID "x-peercast-sessionid:"
-  TBD
+  未使用
 
 PCPコマンド
 -------------------
