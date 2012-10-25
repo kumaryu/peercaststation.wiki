@@ -42,6 +42,11 @@ None. supported IPv6.
 =Road Map
 First of all, Implement PeerCast.
 
+=ビルドの仕方
+しらない。誰か教えて。（Testがビルドできない)
+=How to build
+IDK. Someone help me.
+
 =解析メモ
 * [[Memo]]
 
