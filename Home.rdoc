@@ -3,8 +3,14 @@ Welcome to the peercaststation wiki!
 =これはなに
 ぴあきゃす本体をリメイクしたい
 
+=What is this?
+PeerCast that are optimized for Japanese. PeerCast is an open source streaming media multicast tool. PeerCast uses peer-to-peer technology to minimize the necessary upload bandwidth for the original multicaster.
+
 =目標
 各部分をモジュール化して入れ換えや追加が簡単にできるようにしたい
+
+=Purpose
+Modules should be pluggable. Easy to add user modules or modify.
 
 =拡張できる部分(予定)
  * コンテナ種類(動画コンテナ)
@@ -16,12 +22,13 @@ Welcome to the peercaststation wiki!
 
 追加機能としてはIPv6対応のみ
 
-=開発環境
-* CMake
-* C++コンパイラ
-* POCO
+=New Futures
+None. supported IPv6.
 
-ではなくて、大人の都合でC#になりました。
+=開発環境
+* C#
+=Language
+* C#
 
 =ロードマップ
 * 第一目標 見れてリレーできる
@@ -32,6 +39,8 @@ Welcome to the peercaststation wiki!
   * リレーできる
     * 7144でlistenできる
 それから分割
+=Road Map
+First of all, Implement PeerCast.
 
 =解析メモ
 * [[Memo]]
