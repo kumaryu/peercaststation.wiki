@@ -1,5 +1,3 @@
-# JSON-RPC API メモ
-
 HTML UI の実装に使われている JSON-RPC API のメモ。エンドポイントは /api/1 。
 
 ## addBroadcastHistory
