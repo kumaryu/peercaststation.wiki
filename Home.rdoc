@@ -44,8 +44,25 @@ First of all, Implement PeerCast.
 
 =ビルドの仕方
 しらない。誰か教えて。（Testがビルドできない)
+
+==Linux上のmonoで
+  $ git clone git@github.com:kumaryu/peercaststation.git
+  $ cd peercaststation
+  $ find . -name '*.csproj' -exec sed -i 's/nuget\.targets/NuGet\.targets/g' {} +
+  $ sed -i '/PeerCastStation\.WPF/ { N; d }' PeerCastStation/PeerCastStation.sln
+  $ cd PeerCastStation
+  $ xbuild
+
 =How to build
 IDK. Someone help me.
+
+==With Mono on Linux
+  $ git clone git@github.com:kumaryu/peercaststation.git
+  $ cd peercaststation
+  $ find . -name '*.csproj' -exec sed -i 's/nuget\.targets/NuGet\.targets/g' {} +
+  $ sed -i '/PeerCastStation\.WPF/ { N; d }' PeerCastStation/PeerCastStation.sln
+  $ cd PeerCastStation
+  $ xbuild
 
 =解析メモ
 * [[Memo]]
