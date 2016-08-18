@@ -22,7 +22,7 @@ Modules should be pluggable. Easy to add user modules or modify.
 
 追加機能としてはIPv6対応のみ
 
-=New Futures
+=New Features
 None. supported IPv6.
 
 =開発環境
