@@ -54,7 +54,7 @@ First of all, Implement PeerCast.
   $ xbuild
 
 =How to build
-IDK. Someone help me.
+IDK. Someone help me. (I can't build Test!)
 
 ==With Mono on Linux
   $ git clone git@github.com:kumaryu/peercaststation.git
