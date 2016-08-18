@@ -4,7 +4,7 @@ Welcome to the peercaststation wiki!
 ぴあきゃす本体をリメイクしたい
 
 =What is this?
-PeerCast that are optimized for Japanese. PeerCast is an open source streaming media multicast tool. PeerCast uses peer-to-peer technology to minimize the necessary upload bandwidth for the original multicaster.
+PeerCast that is optimized for Japanese. PeerCast is an open source streaming media multicast tool. PeerCast uses peer-to-peer technology to minimize the necessary upload bandwidth for the original multicaster.
 
 =目標
 各部分をモジュール化して入れ換えや追加が簡単にできるようにしたい
