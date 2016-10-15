@@ -1,4 +1,4 @@
-HTML UI の実装に使われている JSON-RPC API のメモ。エンドポイントは `/api/1` 。呼び出すときは `X-Requested-With: XMLRequest` のように `X-Requested-With` ヘッダーを付ける必要がある。
+HTML UI の実装に使われている JSON-RPC API のメモ。エンドポイントは `/api/1` 。バージョン1.9 より、呼び出すときは `X-Requested-With: XMLRequest` のように `X-Requested-With` ヘッダーを付ける必要がある。
 
 ## addBroadcastHistory
 ## addListener
