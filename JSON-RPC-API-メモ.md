@@ -3,6 +3,9 @@ HTML UI の実装に使われている JSON-RPC API のメモ。エンドポイ�
 ## addBroadcastHistory
 ## addListener
 ## addYellowPage(protocol, name, uri)
+
+イエローページを追加。YPビューアの機能が追加されたバージョン 1.9.2 からは、`addYellowPage(protocol, name, uri, announceUri, channelsUri)` 。(uri は null で良い？)
+
 ## broadcastChannel(yellowPageId, sourceUri, contentReader, info, track, sourceStream)
 
 チャンネルを開始。チャンネルIDを返す。
