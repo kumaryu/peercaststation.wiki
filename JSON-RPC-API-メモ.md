@@ -334,7 +334,7 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
       "channels"=>[]},          # [{channelId, status}...]
       ... ]
 
-登録されているイエローページの取得。
+登録されているイエローページの取得。status は配信中のチャンネルとルートサーバーとの接続状態で、"Idle", "Connecting", "Connected", "Error" のいずれか。
 
 ## removeListener
 ## removeYellowPage
