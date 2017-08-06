@@ -1,4 +1,131 @@
-HTML UI の実装に使われている JSON-RPC API のメモ。エンドポイントは `/api/1` 。バージョン1.9 より、呼び出すときは `X-Requested-With: XMLRequest` のように `X-Requested-With` ヘッダーを付ける必要がある。
+# 概要
+
+PeerCastStation の HTML UI では Ajax を使用しており、ページ全体のリロー
+ドや遷移をさせずにブラウザに表示されるページの情報を更新したり、チャン
+ネル操作や設定の変更などができる。
+
+具体的には、ブラウザで動いている JavaScript が
+[JSON RPC プロトコル](http://www.jsonrpc.org/specification) に従って作
+成されたリモートプロシージャコールを表す JSON [\[RFC4627\]](https://tools.ietf.org/html/rfc4627) テキストを所定
+の URL に POST し、それに対する応答がサーバーから POST の応答本文とし
+て返ってくる。
+
+この API を使うと、別のプログラム(別のマシンで動いていても良い)が
+PeerCastStation から情報を取得したり、PeerCastStation を操作することが
+できる。
+
+# JSON
+
+JSON は構造化データをテキストで表わすフォーマットだということは知って
+いると思う。セキュリティの問題を無視して、やろうと思えば JavaScript パー
+サーでパースすることができるが、許されている値の種類は JavaScript のサ
+ブセットになる。
+
+数値 `1.0`、文字列 `"abc"`、配列 `[A, B, C, ...]`、オブジェクト `{A:B,
+...}`。その他の値として `false`, `true`, `null` が使える。「オブジェク
+ト」というのは、JavaScript の用語から来ていて、波括弧で囲まれたキー・
+値の組が並んだ「オブジェクト記法」のデータのことだ。
+
+# JSON RPC
+
+JSON RPC では JSON で要求・応答が行なわれる。
+
+リモートプロシージャ(JSON RPC では「メソッド」と言う)の呼び出しは、以
+下のような形式で行なわれる(要求オブジェクト)。
+
+    {
+        "jsonrpc": "2.0",
+        "id": 6412,
+        "method": "getVersionInfo",
+        "params": []
+    }
+
+`method` が呼び出したいメソッドの名前、`params` はメソッドに対する引数
+だ。
+
+引数を取らないメソッドに対しては、`params` キーは省略できるが、存
+在する場合は配列かオブジェクトでなければならない。
+
+引数は配列で順番に指定することもできるし、個々の引数にも名前が付いてい
+るので、オブジェクトで指定することもできる。`f(x)` というメソッドに対
+して `[1.0]` と 引数を指定するのと `{"x": 1.0}` と引数を指定するのは、
+同じことだ。
+
+`id` は個々の呼び出しを区別するための数値で、対応する応答オブジェクト
+に同じ `id` が入っている。我々の場合では、複数の要求に対する応答が同じ
+経路で順不同で返ってくるような状況は想定していないので、ID の唯一性に
+気を配る必要はない。(…と思う。どうなん？)
+
+応答オブジェクトは、成功時には `"result"` というキーを含み、値がメソッ
+ドの返り値になっている。失敗時には `"error"` というキーを含む。詳しく
+は JSON RPC の仕様書などを見てください。
+
+# HTTP 要求のフォーマット
+
+PeerCastStation が JSON RPC を受け付ける URL は、
+`http://localhost:7144/api/1` だ。ここに要求を POST する。
+
+`curl` コマンドで `getVersionInfo` メソッドを呼び出してみる。
+
+    $ curl -H "X-Requested-With: XMLHttpRequest" -H "Content-Type: application/json" -X POST -d '{"jsonrpc": "2.0","id": 6412,"method":"getVersionInfo"}' http://localhost:7144/api/1
+    {
+      "jsonrpc": "2.0",
+      "id": 6412,
+      "result": {
+        "agentName": "PeerCastStation/2.3.6.0",
+        "apiVersion": "1.0.0",
+        "jsonrpc": "2.0"
+      }
+    }
+
+`-H` オプションはヘッダーを、`-d` は POST の本文データを指定している。
+このマシンでは バージョン 2.3.6 の PeerCastStation が動いていることが
+わかる。
+
+`X-Requested-With` ヘッダーを指定する必要があったことに注意して欲しい。
+このヘッダーは、本来ブラウザが Ajax リクエストを発行する時に付くものだ。
+PeerCastStation バージョン 1.9 から、JSON RPC の呼び出しにはこのヘッダー
+が必要になった。
+
+## 遠隔での呼び出し
+
+ローカルマシン以外の PeerCastStation に要求を送る場合には、HTTP Basic
+認証で認証する必要が(普通は)ある。
+
+認証が必要であることは、`/api/1` への POST に対して `401 Unauthorized`
+応答が返ってくることでわかる。
+
+HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエンコー
+ドしたものを HTTP ヘッダーで送る方式である。(盗聴されたら簡単にログイ
+ン情報を復元できるので一般に推奨されない)
+
+認証情報は Authorization ヘッダーで次のように送る。
+
+    Authorization: Basic dXNlcjpwYXNz
+
+`dXNlcjpwYXNz` は `user:pass` を Base64 エンコードしたもの。Linux では
+以下のようにすればコマンドラインから文字列を Base64 エンコードすること
+ができる。
+
+    $ echo -n "user:pass" | base64
+    dXNlcjpwYXNz
+
+もちろん暗号ではないので簡単にデコードできる。
+
+    $ echo -n "dXNlcjpwYXNz" | base64 -d
+    user:pass
+
+# どのようなメソッドが定義されているかの調べ方
+
+こんなものを読むよりソースに当たるのが確実(ぉぃ。
+[APIHost.cs](https://github.com/kumaryu/peercaststation/blob/master/PeerCastStation/PeerCastStation.UI.HTTP/APIHost.cs)
+で定義されている `APIContext` クラスのメソッドのうち、
+`[RPCMethod("getVersionInfo")]`のように RPCMethod 属性が付与されている
+ものが、リフレクション魔法により JSON RPC で利用できるようになっている。
+
+# APIレファレンス
+
+サンプルデータが Ruby 表記でごめんなさい。
 
 ## addBroadcastHistory
 ## addListener
@@ -334,7 +461,9 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
       "channels"=>[]},          # [{channelId, status}...]
       ... ]
 
-登録されているイエローページの取得。status は配信中のチャンネルとルートサーバーとの接続状態で、"Idle", "Connecting", "Connected", "Error" のいずれか。
+登録されているイエローページの取得。status は配信中のチャンネルとルー
+トサーバーとの接続状態で、"Idle", "Connecting", "Connected", "Error"
+のいずれか。
 
 ## removeListener
 ## removeYellowPage
