@@ -125,43 +125,63 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
 
 # APIレファレンス
 
-サンプルデータが Ruby 表記でごめんなさい。
+C# 風の記法でメソッドのシグネチャを示す。型名 void は値 null だけから
+なる型。bool は true あるいは false。number? 等は number あるいは null
+であることを表わす。
 
-## addBroadcastHistory
-## addListener
-## addYellowPage(protocol, name, uri)
+ところどころサンプルデータが Ruby 表記でごめんなさい。
+
+## void addBroadcastHistory(object info)
+
+チャンネル作成時の詳細を履歴に保存。
+
+## object addListener(string address, number port, number localAccepts, number globalAccepts, bool localAuthorizationRequired=false, bool globalAuthorizationRequired=true)
+
+新しく待ち受けポートを追加。
+
+## object addYellowPage(string protocol, string name, string uri=null, string announceUri=null, string channelsUri=null)
 
 イエローページを追加。YPビューアの機能が追加されたバージョン 1.9.2 からは、`addYellowPage(protocol, name, uri, announceUri, channelsUri)` 。(uri は null で良い？)
 
-## broadcastChannel(yellowPageId, sourceUri, contentReader, info, track, sourceStream)
+## string broadcastChannel(number? yellowPageId, string sourceUri, string contentReader, object info, object track, string sourceStream=null)
 
-チャンネルを開始。チャンネルIDを返す。
+チャンネルを開始。チャンネルIDを返す。contentReader は
+getContentReaders メソッドで得られる名前を指定する。
 
-## bumpChannel
+## void bumpChannel(string channelId)
 
 チャンネルに再接続。
 
-## checkBandwidth
+## number? checkBandWidth()
 
-帯域チェック。
+帯域測定をして帯域幅を Kbps 単位で返す。測定に失敗した場合は null を返す。
 
     466
 
-## checkPorts
+## array checkPorts()
 
 ポート開放状態をチェックする。
 
     [7144]
 
-## checkUpdate
+## void checkUpdate()
 
-新バージョンのチェック。
+新バージョンのチェックを開始する。
 
-## clearLog
+## void clearLog()
 
-ログをクリア。返り値はない。
+ログをクリア。
 
-## getBroadcastHistory
+## string? getAuthToken()
+
+パスワードを入力せずに設定画面を開いたり、ダイレクト接続で視聴する為に
+URL に auth=... の形で付与される認証トークン文字列(ユーザー名とパスワー
+ドをハッシュ化したもの)を取得する。
+
+(ポートごとにパスワードが違うはずだけど、JSON-RPC リクエストを受けとっ
+たポートの認証トークンになるのかな？)
+
+## array getBroadcastHistory()
 
 チャンネル作成フォームに入れた内容の履歴。
 
@@ -184,7 +204,7 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
       "favorite"=>false},
      ... ]
 
-## getChannelConnections
+## array getChannelConnections(string channelId)
 
 チャンネルの接続情報。
 
@@ -228,7 +248,7 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
       "remoteHostStatus"=>["relayFull"],
       "remoteName"=>"***.***.***.***:50475"}]
 
-## getChannelInfo
+## object getChannelInfo(string channelId)
 
     {"info"=>
      {"name"=>"テストch",
@@ -242,14 +262,14 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
      "track"=>{"name"=>"", "genre"=>"", "album"=>"", "creator"=>"", "url"=>""},
      "yellowPages"=>[]}
 
-## getChannelOutputs(channelId)
+## array getChannelOutputs(string channelId)
 
 動画プレーヤー接続の情報。
 
     [{"outputId"=>1835339218,
       "name"=>"HTTP Direct 127.0.0.1:64191 (NSPlayer/12.0.7601.17514) 472kbps",      "type"=>1}]
 
-## getChannelRelayTree(channelId)
+## array getChannelRelayTree(string channelId)
 
 リレーツリー情報。ルートは自分自身。
 
@@ -283,7 +303,7 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
          "versionEX"=>"IM45",
          "children"=>[]}]}]
 
-## getChannelStatus(channelId)
+## object getChannelStatus(string channelId)
 
 特定のチャンネルの情報。
 
@@ -299,7 +319,7 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
      "isDirectFull"=>false,
      "isReceiving"=>false}
 
-## getChannels
+## array getChannels()
 
 すべてのチャンネルの情報。
 
@@ -328,7 +348,7 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
       "track"=>{"name"=>"", "genre"=>"", "album"=>"", "creator"=>"", "url"=>""},
       "yellowPages"=>[]}]
 
-## getContentReaders
+## array getContentReaders()
 
 コンテント解析器の情報。
 
@@ -337,7 +357,14 @@ HTTP Basic 認証は `user:pass` のようなログイン情報を Base64 でエ
      {"name"=>"Flash Video (FLV)", "desc"=>"Flash Video (FLV)"},
      {"name"=>"Matroska (MKV or WebM)", "desc"=>"Matroska (MKV or WebM)"}]
 
-## getListeners
+ここで得られた名前を broadcastChannel の contentReader に指定する。
+
+## array getExternalIPAddresses()
+
+ネットワークのルーターから UPnP 等で得られた外部IPアドレスを取得する。
+返り値は文字列の配列。
+
+## array getListeners()
 
 PeerCast の接続を受け付けるIPアドレスとポートの情報。
 
@@ -352,7 +379,7 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
       "authenticationPassword"=>"ZVdf_xQqQ,vhDIKk",
       "isOpened"=>nil}]
 
-## getLog(from, maxLines)
+## object getLog(number? from, number? maxLines)
 
 ログの取得。
 
@@ -363,17 +390,49 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
      "log"=>
      "OutputListener: 2015-01-18T10:19:31 [OutputListenerThread:0.0.0.0:7144] INFO  - Client connected 192.168.0.7:56442\n"}
 
-## getLogSettings
+## object getLogSettings()
 
 ログレベルの取得。`0`「ログの記録なし」、`1`「致命的なエラー」、`2`「エラー」、`3`「警告」、`4`「付加的な情報」、`5`「デバッグ用の情報」。
 
     {"level"=>2}
 
-## getNewVersions
+## array getNewVersions()
 
-新バージョン情報の取得。
+新バージョン情報の取得。返り値はオブジェクトの配列。
 
-## getNotificationMessages
+    [
+     {
+      "title": "Version 2.3.8 (2017年06月02日開発版)",
+      "publishDate": "2017-06-02T00:00:00+09:00",
+      "link": "http://www.pecastation.org/files/PeerCastStation-2.3.8.zip",
+      "description": "<h1>Version 2.3.8 (2017年06月02日開発版)</h1><p>バグ修正とマイナーな機能追加をしました。</p><ul><li>GUIの設定で通知を出さないよう設定できるようにしました。</li><li>GUIでの起動中 のアップデートチェック間隔を2時間から24時間にしました。</li><li>アップデートチェック時の転送量を減らしました。</li><li>チャンネル情報を取得できないチャンネルを視聴しようとした時に接続が切れずに残って いたのを修正しました。</li><li>起動時のポート開放確認で、ポート開放確認自体に失敗した時に未開放扱い になってしまっていたのを開放状態不明のままになるようにしました。</li><li>配信開始時のビットレートに 負数や空文字を設定するとビットレートが正しく設定されないのを修正しました。</li><li>YPからのチャンネ ル情報取得を設定している場合に http://localhost:7144/ypchannels/index.txt でindex.txtの再配信がされ るようにしました。</li><li>RTMPの送信パケットサイズを1536に変更しました。RTMP視聴時に通信のオーバー ヘッドが削減されます。</li><li>zip版でunblock.batで一部DLLのブロックが解除されなかったのを修正しました。</li><li>zip版にデバッグ用のpdbを追加しました。</li></ul>",
+      "enclosures": [
+        {
+          "title": "",
+          "url": "http://www.pecastation.org/files/PeerCastStation-2.3.8.zip",
+          "length": 2160689,
+          "installerType": "archive",
+          "type": "application/octet-stream"
+        },
+        {
+          "title": "",
+          "url": "http://www.pecastation.org/files/PeerCastStation-2.3.8.exe",
+          "length": 2323939,
+          "installerType": "installer",
+          "type": "application/octet-stream"
+        },
+        {
+          "title": "",
+          "url": "http://www.pecastation.org/files/PecaStationd-2.3.8.msi",
+          "length": 2032488,
+          "installerType": "serviceinstaller",
+          "type": "application/octet-stream"
+        }
+      ]
+    }, ...
+    ]
+
+## array getNotificationMessages()
 
 ポップアップ用通知メッセージの取得。
 
@@ -381,7 +440,7 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
      {"type"=>"info", "title"=>"テストch", "message"=>"チャンネルが終了しました"},
      ...]
 
-## getPlugins
+## array getPlugins()
 
 プラグイン情報の取得。
 
@@ -394,7 +453,7 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
         "copyright"=>" "}},
       ... ]
 
-## getSettings
+## object getSettings()
 
 リレーに関する設定の取得。
 
@@ -406,7 +465,7 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
      "maxUpstreamRatePerChannel"=>0,
      "channelCleaner"=>{"mode"=>3, "inactiveLimit"=>60000}}
 
-## getSourceStreams
+## array getSourceStreams()
 
 対応しているソースストリームプロトコルの情報を取得。
 
@@ -429,18 +488,23 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
 `type` は用途を表す。`1`は「配信用入力ストリーム」、
 `2`は「リレー用入力ストリーム」。
 
-## getStatus
+## object getStatus()
 
     {"uptime"=>58541,
      "isFirewalled"=>false,
-     "globalRelayEndPoint"=>["110.4.130.220", 7144],
-     "globalDirectEndPoint"=>["110.4.130.220", 7144],
+     "globalRelayEndPoint"=>["110.*.*.*", 7144],
+     "globalDirectEndPoint"=>["110.*.*.*", 7144],
      "localRelayEndPoint"=>["192.168.0.6", 7144],
      "localDirectEndPoint"=>["192.168.0.6", 7144]}
 
 稼働時間、ポート開放状態、IPアドレスなどの情報の取得。
 
-## getVersionInfo
+## object getUserConfig(string user, string key)
+
+組込み YP ブラウザなどのユーザー設定などを取得する。今のところ user は
+`"default"` 固定？
+
+## object getVersionInfo()
 
     {"agentName"=>"PeerCastStation/1.7.9.1",
      "apiVersion"=>"1.0.0",
@@ -448,11 +512,38 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
 
 バージョン情報の取得。
 
-## getYellowPageProtocols
+## array getYPChannels()
+
+外部サイトの index.txt から取得されたチャンネル一覧。YP ブラウザでの表
+示用。オブジェクトの配列。
+
+    [
+     ...,
+      {
+      "yellowPage": "SP",
+      "name": "SP ※お知らせ 3/30",
+      "channelId": "00000000000000000000000000000000",
+      "tracker": "",
+      "contactUrl": "http://bayonet.ddo.jp/sp/xgame.html",
+      "genre": "",
+      "description": "【重要】配信コンテンツの自粛願いについて。昨今、配信ガイドラインが掲示されるケースが増えてきました。その都度お知らせするにしてもSPとしては限界がありますので、各配信者の方々は配信前にガイドラインの有無のご確認をよろしくお願いいたします。",
+      "comment": "",
+      "bitrate": 0,
+      "contentType": "RAW",
+      "trackTitle": "",
+      "album": "",
+      "creator": "",
+      "trackUrl": "",
+      "listeners": -9,
+      "relays": -9,
+      "uptime": 0
+    }]
+
+## array getYellowPageProtocols()
 
     [{"name"=>"PCP", "protocol"=>"pcp"}]
 
-## getYellowPages
+## array getYellowPages()
 
     [{"yellowPageId"=>1901542310,
       "name"=>"SP",
@@ -465,27 +556,68 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
 トサーバーとの接続状態で、"Idle", "Connecting", "Connected", "Error"
 のいずれか。
 
-## removeListener
-## removeYellowPage
-## resetListenerAuthenticationKey
-## restartAnnounce
+## void removeListener(number listenerId)
+
+ポートリスナーを削除。
+
+## void removeYellowPage(number yellowPageId)
+
+イエローページを削除。
+
+## object resetListenerAuthenticationKey(number listenerId)
+
+ポートリスナーのユーザー名/パスワードを変える。
+
+## void restartAnnounce(number yellowPageId, string channelId=null)
 
 YP への接続をはりなおす。
 
-## restartChannelConnection
-## setChannelInfo
-## setListenerAccepts
-## setListenerAuthorizationRequired
-## setLogSettings
-## setSettings
-## stopAnnounce
-## stopChannel(channelId)
+## bool restartChannelConnection(string channelId, number connectionId)
 
-チャンネルを閉じる。
+## void setChannelInfo(string channelId, object info, object track)
 
-## stopChannelConnection(channelId, connectionId)
+チャンネル詳細を変更。
+
+## void setListenerAccepts(number listenerId, number localAccepts, number globalAccepts)
+
+ポートリスナーのアクセス許可設定を変更。以下の値の論理和である整数。
+
+    None: 0
+    Play: 1
+    Relay: 2
+    Metadata: 4
+    Interface: 8
+    All: 0x7FFFFFFF
+
+## void setListenerAuthorizationRequired(number listenerId, bool localAuthorizationRequired, bool globalAuthorizationRequired)
+
+パスワードによる認証が必要であるかどうかの設定を変更する。
+
+## void setLogSettings(object settings)
+
+settings `{ "level" : 0 }` のようなオブジェクト。数値の意味については
+getLogSettings の項を参照。
+
+## void setSettings(object settings)
+
+リレーに関する設定を変更。settings の形式については getSettings の項を
+参照。
+
+## void stopAnnounce(number yellowPageId, string channelId=null)
+
+イエローページへの掲載を停止する。
+
+## void stopChannel(string channelId)
+
+チャンネルを停止する。
+
+## bool stopChannelConnection(string channelId, number connectionId)
 
 チャンネルに関して特定の接続を停止する。成功すれば `true`、失敗すれば
 `false` を返す。
 
-## stopChannelOutput
+## void stopChannelOutput(string channelId, number outputId)
+
+## array updateYPChannels()
+
+YP から index.txt を取得する。
