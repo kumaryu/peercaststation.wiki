@@ -392,7 +392,7 @@ PeerCast の接続を受け付けるIPアドレスとポートの情報。
 
 ## object getLogSettings()
 
-ログレベルの取得。`0`「ログの記録なし」、`1`「致命的なエラー」、`2`「エラー」、`3`「警告」、`4`「付加的な情報」、`5`「デバッグ用の情報」。
+ログレベルの取得。`0`「ログの記録なし」、`2`「エラー」、`3`「警告」、`4`「付加的な情報」、`5`「デバッグ用の情報」。`1`「致命的なエラー」は欠番。
 
     {"level"=>2}
 
@@ -595,8 +595,7 @@ YP への接続をはりなおす。
 
 ## void setLogSettings(object settings)
 
-settings `{ "level" : 0 }` のようなオブジェクト。数値の意味については
-getLogSettings の項を参照。
+settings は `{ "level" : 0 }` のようなオブジェクト。数値の意味については getLogSettings の項を参照。ログレベル 1 は 2 と同じものとして扱われる。
 
 ## void setSettings(object settings)
 
